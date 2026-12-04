@@ -21,6 +21,34 @@ table.usqc-generated-table {
   width: 100%;
 }
 
+table.qplus tr.qplus-add {
+  background-color: #e8f1fb;
+}
+
+/* Add'l USCDI+Q (check mark) column */
+table.qplus td:nth-child(4) {
+  text-align: center;
+}
+
+/* Row headers (FHIR Element) look like ordinary cells; scope="row" is for screen readers. */
+table.qplus tbody th,
+table.qplus-search tbody th {
+  font-weight: normal;
+  text-align: left;
+}
+
+/* Template link color #428bca is 3.2:1 on the shaded rows; #2a6496 is 5.5:1 shaded, 6.3:1 on white (WCAG 2.0 AA 1.4.3). */
+table.qplus a,
+table.qplus a:visited {
+  color: #2a6496;
+}
+
+table.qplus abbr[title] {
+  border-bottom: none;
+  text-decoration: none;
+  cursor: help;
+}
+
 table.usqc-generated-table th,
 table.usqc-generated-table td {
   vertical-align: top;

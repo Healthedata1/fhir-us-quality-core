@@ -1,8 +1,50 @@
+{% comment %}
+Parameters:
+  profile: profile id, e.g. "us-quality-core-allergyintolerance"
+  qplus:   optional; when "true", renders the exploratory "Searches Relevant to USCDI+ Quality
+           Data Access" table (search, US Core expectation, rationale) in place of the
+           numbered list of mandatory searches. Data: site.data.generated.profile_notes[profile].search
+{% endcomment %}
 {% assign profile_notes = site.data.generated.profile_notes[include.profile] %}
 {% assign search = profile_notes.search %}
 {% assign required_searches = search.requiredSearches %}
 
-{% if search %}
+{% if include.qplus == "true" %}
+{% if required_searches.size > 0 %}
+### Searches Relevant to USCDI+ Quality Data Access
+
+US Quality Core adds search requirements when retrieval support is needed for quality workflows. This includes searches for resources without a corresponding US Core profile, such as filters needed to retrieve or distinguish negated or status-sensitive records such as status or do-not-perform, and code-oriented filters such as code or type when they support quality retrieval pattern. The table below lists FHIR RESTful API searches identified by US Quality Core as directly relevant to USCDI+ Quality data access. See the [US Core FHIR RESTful Search API Requirements]({{ site.data.fhir.ver.uscore }}/general-requirements.html#fhir-restful-search-api-requirements) for detailed information on requirements by search parameter type.
+
+**Legend:**
+
+- **Search**: the search parameter, or the combination of search parameters joined by "+".
+- **US Core**: the conformance expectation (SHALL or SHOULD) the [US Core Server CapabilityStatement]({{ site.data.fhir.ver.uscore }}/CapabilityStatement-us-core-server.html#Server_{{ search.resource | escape }}) sets for the same search. A dash (-) means US Core does not define the search.
+- **Rationale for Inclusion**: why US Quality Core identifies the search as relevant to USCDI+ Quality data access.
+
+<table class="grid qplus-search">
+  <caption class="assistive-text">{{ profile_notes.title | escape }}: searches relevant to USCDI+ Quality data access</caption>
+  <thead>
+    <tr>
+      <th scope="col">Search</th>
+      <th scope="col">US Core</th>
+      <th scope="col">Rationale for Inclusion</th>
+    </tr>
+  </thead>
+  <tbody>
+{%- for requirement in required_searches %}
+    <tr>
+      {%- comment %} Parameter names from the request query string, e.g. "patient", "patient + category" {% endcomment %}
+      {%- assign query_pairs = requirement.request | split: "?" | last | split: "&" %}
+      <th scope="row">{% for pair in query_pairs %}<code>{{ pair | split: "=" | first | escape }}</code>{% unless forloop.last %} + {% endunless %}{% endfor %}</th>
+      <td>{% if requirement.usCoreExpectation %}{{ requirement.usCoreExpectation }}{% else %}<span aria-hidden="true">-</span><span class="assistive-text">Not defined in US Core</span>{% endif %}</td>
+      <td>{{ requirement.rationale | escape }}</td>
+    </tr>
+{%- endfor %}
+  </tbody>
+</table>
+
+{% endif %}
+{% elsif search %}
 {% if required_searches.size > 0 %}
 #### Mandatory US Quality Core Server Search Parameters
 

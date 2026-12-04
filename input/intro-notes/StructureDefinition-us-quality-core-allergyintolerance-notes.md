@@ -1,3 +1,1 @@
-{% include profile-conformance-indicators.md profile="us-quality-core-allergyintolerance" %}
-
-{% include profile-search-param-guidance.md profile="us-quality-core-allergyintolerance" %}
+{% include profile-search-param-guidance.md profile="us-quality-core-allergyintolerance" qplus="true" %}

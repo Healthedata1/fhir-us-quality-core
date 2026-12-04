@@ -127,4 +127,28 @@ Description: "The US Quality Core Observation Screening Assessment Profile is ba
   * ^definition = "Observations or QuestionnaireResponses from which this observation value is derived."
 * issued ^short = "Date/Time this version was made available"
 // Generated USCDI+ Quality flag insert. Keep this at the end of the profile so all element and slice rules exist before the RuleSet is applied.
+// Restore elementdefinition-type-must-support flags on Reference target profiles.
+// The `only Reference(...)` rules above replace the element type and drop the
+// per-target must-support flags inherited from US Core. Every target is set
+// explicitly (true = must-support) so no null _targetProfile placeholders remain.
+* subject ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* subject ^type[0].targetProfile[0].extension.valueBoolean = true
+* subject ^type[0].targetProfile[1].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* subject ^type[0].targetProfile[1].extension.valueBoolean = false
+* performer ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer ^type[0].targetProfile[0].extension.valueBoolean = true
+* performer ^type[0].targetProfile[1].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer ^type[0].targetProfile[1].extension.valueBoolean = false
+* performer ^type[0].targetProfile[2].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer ^type[0].targetProfile[2].extension.valueBoolean = true
+* performer ^type[0].targetProfile[3].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer ^type[0].targetProfile[3].extension.valueBoolean = false
+* performer ^type[0].targetProfile[4].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer ^type[0].targetProfile[4].extension.valueBoolean = false
+* performer ^type[0].targetProfile[5].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer ^type[0].targetProfile[5].extension.valueBoolean = false
+* derivedFrom ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* derivedFrom ^type[0].targetProfile[0].extension.valueBoolean = true
+* derivedFrom ^type[0].targetProfile[1].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* derivedFrom ^type[0].targetProfile[1].extension.valueBoolean = true
 * insert GeneratedUSCDIQualityFlagsForUSQualityCoreObservationScreeningAssessment

@@ -49,4 +49,18 @@ Description: "Profile of Procedure for decision support/quality metrics. Defines
   * ^type[0].targetProfile[3] = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|9.0.0"
   * ^type[0].targetProfile[4] = "http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference|9.0.0"
 // Generated USCDI+ Quality flag insert. Keep this at the end of the profile so all element and slice rules exist before the RuleSet is applied.
+// Restore elementdefinition-type-must-support flags on Reference target profiles.
+// The `only Reference(...)` rules above replace the element type and drop the
+// per-target must-support flags inherited from US Core. Every target is set
+// explicitly (true = must-support) so no null _targetProfile placeholders remain.
+* subject ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* subject ^type[0].targetProfile[0].extension.valueBoolean = true
+* performer.actor ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer.actor ^type[0].targetProfile[0].extension.valueBoolean = true
+* performer.actor ^type[0].targetProfile[1].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer.actor ^type[0].targetProfile[1].extension.valueBoolean = false
+* performer.actor ^type[0].targetProfile[2].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer.actor ^type[0].targetProfile[2].extension.valueBoolean = false
+* performer.actor ^type[0].targetProfile[3].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* performer.actor ^type[0].targetProfile[3].extension.valueBoolean = false
 * insert GeneratedUSCDIQualityFlagsForUSQualityCoreProcedure

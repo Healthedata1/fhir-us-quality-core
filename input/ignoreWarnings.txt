@@ -77,3 +77,6 @@ INFORMATION: RelatedPerson/example: RelatedPerson.relationship[0]: None of the c
 # 12. These Task examples use the `fulfill` code, which is explicitly included in the published FHIR R4 Task Codes value set. Suppress the validator's false non-membership messages for these examples.
 
 %Task.code: None of the codings provided are in the value set 'Task Codes' (http://hl7.org/fhir/ValueSet/task-code|4.0.1), and a coding is recommended to come from this value set (codes = http://hl7.org/fhir/CodeSystem/task-code#fulfill)%
+
+# 13. US Core marks the Practitioner target profile on Procedure.performer.actor as must-support while leaving the element itself optional (not must-support). US Quality Core inherits this US Core modeling. The validator flags the inherited target must-support flag on a non-must-support element as an exception.
+%The element Procedure.performer.actor has types/profiles/targets that are marked as must support, but the element itself is not marked as must-support%

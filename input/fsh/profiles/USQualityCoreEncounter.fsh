@@ -85,4 +85,16 @@ Description: "Profile of Encounter for decision support/quality metrics. Defines
   * ^short = "The organization (facility) responsible for this encounter"
 * diagnosis.rank ^short = "Ranking of the diagnosis (for each role type)"
 // Generated USCDI+ Quality flag insert. Keep this at the end of the profile so all element and slice rules exist before the RuleSet is applied.
+// Restore elementdefinition-type-must-support flags on Reference target profiles.
+// The `only Reference(...)` rules above replace the element type and drop the
+// per-target must-support flags inherited from US Core. Every target is set
+// explicitly (true = must-support) so no null _targetProfile placeholders remain.
+* subject ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* subject ^type[0].targetProfile[0].extension.valueBoolean = true
+* participant.individual ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* participant.individual ^type[0].targetProfile[0].extension.valueBoolean = true
+* participant.individual ^type[0].targetProfile[1].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* participant.individual ^type[0].targetProfile[1].extension.valueBoolean = false
+* participant.individual ^type[0].targetProfile[2].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* participant.individual ^type[0].targetProfile[2].extension.valueBoolean = false
 * insert GeneratedUSCDIQualityFlagsForUSQualityCoreEncounter

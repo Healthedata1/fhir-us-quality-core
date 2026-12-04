@@ -96,4 +96,10 @@ Description: "The US Quality Core Laboratory Result Observation Profile is based
 * specimen ^short = "Specimen used for this observation"
 * performer ^short = "Who is responsible for the observation"
 // Generated USCDI+ Quality flag insert. Keep this at the end of the profile so all element and slice rules exist before the RuleSet is applied.
+// Restore elementdefinition-type-must-support flags on Reference target profiles.
+// The `only Reference(...)` rules above replace the element type and drop the
+// per-target must-support flags inherited from US Core. Every target is set
+// explicitly (true = must-support) so no null _targetProfile placeholders remain.
+* subject ^type[0].targetProfile[0].extension.url = "http://hl7.org/fhir/StructureDefinition/elementdefinition-type-must-support"
+* subject ^type[0].targetProfile[0].extension.valueBoolean = true
 * insert GeneratedUSCDIQualityFlagsForUSQualityCoreObservationLab

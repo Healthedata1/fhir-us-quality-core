@@ -19,27 +19,45 @@ In addition to adherence to core FHIR requirements, conformance to this US Quali
 - Quality improvement applications **SHALL** be simultaneously compliant with US Quality Core profiles and US Core profiles. Where a US Quality Core profile is derived from a US Core profile, the more restrictive bindings defined by US Quality Core **SHALL** be applied where they exist.
 - Applications **SHOULD** use the preferred value sets as defined by US Quality Core profiles.
 
+<div class="bg-success" markdown="1">
+
 ### API Requirements
 
-US Quality Core RESTful API conformance is defined by the [US Quality Core CapabilityStatements](capability-statements.html). The CapabilityStatements identify required and optional RESTful interactions, including `read` and `search-type`, as well as individual search parameters and combined search parameters used to retrieve USCDI+ Quality data.
+US Quality Core RESTful API conformance is defined by the [US Quality Core CapabilityStatements](capability-statements.html). The CapabilityStatements identify required and recommended RESTful interactions, including `read` and `search-type`, as well as the individual search parameters and combined search parameters used to retrieve USCDI+ Quality data. This guide restates some US Core requirements to highlight those relevant to USCDI+ Quality data access. US Core requirements not restated in this guide are still part of the applicable US Core conformance expectations.
 
-US Quality Core implementations **SHALL** also conform to applicable US Core RESTful API requirements. This guide may restate US Core requirements to highlight those that are relevant to USCDI+ Quality data access, and any US Core requirements not restated in US Quality Core remain part of the applicable US Core conformance expectations for implementations.
+#### Patient-Level Retrieval
+
+The RESTful search requirements in this guide support retrieval of one patient's quality data, such as when a point-of-care clinical decision support (CDS) service evaluates logic for the patient in context. Population-level retrieval for measure calculation is defined in the [FHIR Bulk Data Access](https://hl7.org/fhir/uv/bulkdata/) and [Data Exchange for Quality Measures (DEQM)](https://hl7.org/fhir/us/davinci-deqm/) Implementation Guides.
+
+Quality logic, such as logic expressed in Clinical Quality Language (CQL), filters a patient's data on one or more of the following:
+
+- code, usually by membership in a value set
+- category or type (especially `code` or `type` filters on the element identified as a profile's primary code path (add definition))
+- status, and intent for request resources
+- date, usually bounded on both sides by a measurement period or lookback period
+
+The search requirements in this guide let a client narrow each request to the data the logic needs.
 
 #### Search Requirement Selection
 
-Like US Core, many US Quality Core RESTful API requirements are search requirements. US Quality Core defines a focused set of searches needed to retrieve USCDI+ Quality data for quality measurement and reporting.
+US Quality Core CapabilityStatements restate a US Core search requirement when the search is directly relevant to USCDI+ Quality data access and add search requirements that US Core does not define. Combined search parameter expectations identify the multi-parameter searches required or recommended for US Quality Core conformance. Individual search parameters listed in the CapabilityStatement with a `MAY` expectation identify filters that can participate in required (`SHALL`) or recommended (`SHOULD`) combined searches. All search parameters not listed in the CapabilityStatement are assumed to have a conformance expectation of `MAY`.
 
-US Quality Core CapabilityStatements may restate US Core search requirements when the search is directly relevant to USCDI+ Quality data access. Restating a US Core search in this guide highlights its relevance for US Quality Core; not restating a US Core search in this guide does not remove the underlying US Core requirement.
+In addition to the searches with `SHALL` expectations in the [US Quality Core Server CapabilityStatement](CapabilityStatement-us-quality-core-server.html), servers **SHOULD** support the following:
 
-US Quality Core adds search requirements when retrieval support is needed for quality workflows. This includes searches for resources without a corresponding US Core profile, filters needed to retrieve or distinguish negated or status-sensitive records such as `status` or `do-not-perform`, and code-oriented filters such as `code` or `type` when they support quality retrieval patterns or US Quality Core primary code path guidance.
+- For each US Quality Core profile, search by `patient` combined with each of these parameters where the base FHIR resource defines it:
+    - `category`
+    - `code`, or `type` where the resource has no `code` search parameter
+    - `status`
+    - `intent`, for request resources such as MedicationRequest and ServiceRequest
+    - the resource's date search parameter using bounded search patterns with:
+- `multipleAnd` and `ge`, `gt`, `le`, and `lt` comparators on all date search parameters, so a client can perform bounded date searches.
+- `multipleOr` on all token search parameters used for codes, such as `code`, `type`, and `category`. A client can send multiple codes in one request instead of one request per code.
 
-Individual search parameters with `MAY` expectations identify filters that can participate in required combined searches or support relevant optional filtering. Combined search parameter expectations identify the multi-parameter searches required for US Quality Core conformance.
+This guide does not require or recommend the following search capabilities. Clients **SHOULD NOT** depend on them without first confirming server support in the server's CapabilityStatement.
 
-#### SearchParameter Artifacts
-
-Some US Quality Core and US Core SearchParameter artifacts referenced by these CapabilityStatements are derived from standard FHIR SearchParameters. These artifacts are included to document server and client expectations, such as comparator support, and to support generation tooling. They do not create new search parameter names when a standard FHIR search parameter already exists; actual searches use the standard FHIR search parameter names.
-
-The presence of a SearchParameter artifact in this guide does not, by itself, create a US Quality Core conformance expectation. Conformance expectations for search are established by the CapabilityStatements and their `SHALL` or `MAY` expectation extensions.
+- The `_lastUpdated` search parameter for incremental retrieval. Many servers do not populate `meta.lastUpdated` accurately, so a `_lastUpdated` search does not reliably identify the data that changed since a prior exchange.
+- The `:in` modifier on token search parameters. The modifier is not widely implemented, particularly in production EHR FHIR servers. Clients can expand the value set and send its codes using `multipleOr`, as described above.
+</div><!-- new-content -->
 
 ### Modifier Elements
 

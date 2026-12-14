@@ -49,7 +49,7 @@ In addition to the searches with `SHALL` expectations in the [US Quality Core Se
     - `code`, or `type` where the resource has no `code` search parameter
     - `status`
     - `intent`, for request resources such as MedicationRequest and ServiceRequest
-    - the resource's date search parameter using bounded search patterns with:
+    - the resource's date search parameter
 - `multipleAnd` and `ge`, `gt`, `le`, and `lt` comparators on all date search parameters, so a client can perform bounded date searches.
 - `multipleOr` on all token search parameters used for codes, such as `code`, `type`, and `category`. A client can send multiple codes in one request instead of one request per code.
 
@@ -57,6 +57,11 @@ This guide does not require or recommend the following search capabilities. Clie
 
 - The `_lastUpdated` search parameter for incremental retrieval. Many servers do not populate `meta.lastUpdated` accurately, so a `_lastUpdated` search does not reliably identify the data that changed since a prior exchange.
 - The `:in` modifier on token search parameters. The modifier is not widely implemented, particularly in production EHR FHIR servers. Clients can expand the value set and send its codes using `multipleOr`, as described above.
+
+#### SearchParameter Artifacts
+
+Conformance expectations for search are established by the CapabilityStatements' `SHALL`, `SHOULD`, or `MAY` expectation extensions and the US Quality Core and US Core SearchParameter artifacts referenced by the CapabilityStatements. These SearchParameters are used solely to document server and client expectations. Their definitions are derived from the standard FHIR SearchParameter and add expectations on elements such as `multipleAnd` and `multipleOr` discussed above. For actual searches, use the standard FHIR search parameter names.
+
 </div><!-- new-content -->
 
 ### Modifier Elements
